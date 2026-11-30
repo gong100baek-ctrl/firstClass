@@ -14,7 +14,7 @@
     const form = document.getElementById("locator-form");
     const region = document.getElementById("region");
     const keyword = document.getElementById("keyword");
-    const branch = document.getElementById("branch");
+    const district = document.getElementById("district");
     const list = document.getElementById("sc-list");
     const empty = document.getElementById("sc-empty");
     const title = document.getElementById("sc-title");
@@ -45,10 +45,10 @@
         const r = region.value;
         const q = norm(keyword.value);
         const found = CENTERS.filter((c) => {
-            const byBranch = !branch.value || c.name === branch.value;
-            const byRegion = !r || c.region === r || (r === "전남" && c.name === "전남CS센터");
+            const byDistrict = !district.value || districtOf(c.address) === district.value;
+            const byRegion = !r || inRegion(c, r);
             const byWord = !q || norm(c.name + c.region + c.address).includes(q);
-            return byRegion && byBranch && byWord;
+            return byRegion && byDistrict && byWord;
         });
         hint.hidden = true;
         title.textContent = "검색 결과";
@@ -56,7 +56,7 @@
         empty.hidden = found.length > 0;
         show(found);
         if (!found.length) {
-            const label = [r, branch.value, keyword.value.trim()].filter(Boolean).join(" ");
+            const label = [r, district.value, keyword.value.trim()].filter(Boolean).join(" ");
             document.getElementById("sc-empty-text").innerHTML = "";
             document.getElementById("sc-empty-text").append(
                 "‘" + label + "’에 등록된 CS센터가 없습니다.",
@@ -65,26 +65,35 @@
             );
         }
     };
-    // 시/도를 고르면 그 지역의 지점명이 선택 목록에 나타납니다.
-    const fillBranches = () => {
+    // 주소에서 시/군/구 이름을 뽑습니다. (예: 경기도 가평군 ... → 가평군, 경기도 수원시 팔달구 ... → 수원시 팔달구)
+    const PROVINCE = /^(서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충청|충북|충남|전라|전북|전남|경상|경북|경남|제주)/;
+    const districtOf = (address) => {
+        const t = address.split(/\s+/);
+        if (PROVINCE.test(t[0])) t.shift();
+        let name = (t[0] || "").replace(/,$/, "");
+        if (/시$/.test(name) && t[1] && /구,?$/.test(t[1])) name += " " + t[1].replace(/,$/, "");
+        return name;
+    };
+    const inRegion = (c, r) => c.region === r || (r === "전남" && c.name === "전남CS센터");
+    // 시/도를 고르면 그 지역의 시/군/구 이름이 선택 목록에 나타납니다.
+    const fillDistricts = () => {
         const r = region.value;
-        branch.textContent = "";
+        district.textContent = "";
         const first = document.createElement("option");
         first.value = "";
-        first.textContent = r ? r + " 전체 지점" : "시/도를 먼저 선택";
-        branch.appendChild(first);
-        branch.disabled = !r;
+        first.textContent = r ? r + " 전체" : "시/도를 먼저 선택";
+        district.appendChild(first);
+        district.disabled = !r;
         if (!r) return;
-        CENTERS.filter((c) => c.region === r || (r === "전남" && c.name === "전남CS센터"))
-            .sort((a, b) => a.name.localeCompare(b.name, "ko"))
-            .forEach((c) => {
-                const opt = document.createElement("option");
-                opt.value = c.name;
-                opt.textContent = c.name;
-                branch.appendChild(opt);
-            });
+        const names = new Set(CENTERS.filter((c) => inRegion(c, r)).map((c) => districtOf(c.address)));
+        Array.from(names).filter(Boolean).sort((a, b) => a.localeCompare(b, "ko")).forEach((name) => {
+            const opt = document.createElement("option");
+            opt.value = name;
+            opt.textContent = name;
+            district.appendChild(opt);
+        });
     };
-    region.addEventListener("change", fillBranches);
+    region.addEventListener("change", fillDistricts);
 
     // 검색 버튼을 눌렀을 때만 결과를 보여줍니다.
     form.addEventListener("submit", (event) => { event.preventDefault(); search(); });
