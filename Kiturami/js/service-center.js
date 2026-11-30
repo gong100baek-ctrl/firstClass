@@ -9,8 +9,11 @@
         { name: "대구CS센터", region: "대구", address: "대구광역시 동구 동대구로 501 5층", tag: "CS센터" },
         { name: "부산CS센터", region: "부산", address: "부산광역시 중구 중앙대로 135 1층", tag: "CS센터" }
     ];
-    // 현재 등록된 센터는 모두 난방 기준입니다. 냉방 센터 데이터가 생기면 type: "냉방"으로 추가하세요.
-    const CENTERS = CS.concat((window.KITURAMI_SERVICE_CENTERS || []).map(([name, region, address, phone]) => ({ name, region, address, phone }))).map((c) => Object.assign({ type: "난방" }, c));
+    // 난방(KITURAMI_SERVICE_CENTERS)과 냉방(KITURAMI_SERVICE_CENTERS_AC) 목록을 구분(type)과 함께 합칩니다.
+    const toCenter = (type) => ([name, region, address, phone]) => ({ name, region, address, phone, type, tag: /CS$/.test(name) ? "CS센터" : "" });
+    const CENTERS = CS.map((c) => Object.assign({ type: "난방" }, c))
+        .concat((window.KITURAMI_SERVICE_CENTERS || []).map(toCenter("난방")))
+        .concat((window.KITURAMI_SERVICE_CENTERS_AC || []).map(toCenter("냉방")));
     const PHONE = "1588-9000";
     const form = document.getElementById("locator-form");
     const type = document.getElementById("type");
