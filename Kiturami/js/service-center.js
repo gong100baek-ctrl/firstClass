@@ -1,14 +1,15 @@
-// 서비스센터 찾기: 전국 CS센터 7곳 지역/키워드 검색 (주소는 귀뚜라미 서비스센터 안내 기준)
+// 서비스센터 찾기: CS센터 7곳 + 지역별 서비스센터(난방) 목록을 지역/키워드로 검색 (js/service-centers-data.js)
 (() => {
-    const CENTERS = [
-        { name: "수도권CS센터", regions: ["서울"], address: "서울특별시 강서구 마곡동 771, 귀뚜라미냉난방기술연구소 7층" },
-        { name: "강원CS센터", regions: ["강원"], address: "강원도 원주시 봉화서부로 14-3(단계동 1177-1), 201호" },
-        { name: "중부CS센터", regions: ["대전"], address: "대전 동구 한밭대로 1215, 2층" },
-        { name: "전북CS센터", regions: ["전북"], address: "전주시 덕진구 만성북로63. 베스트에버빌딩 201호" },
-        { name: "전남CS센터", regions: ["광주", "전남"], address: "광주광역시 광산구 하남산단6번로 57 지식산업센터 KBI 하남 A동 1016호" },
-        { name: "대구CS센터", regions: ["대구"], address: "대구광역시 동구 동대구로 501 5층" },
-        { name: "부산CS센터", regions: ["부산"], address: "부산광역시 중구 중앙대로 135 1층" }
+    const CS = [
+        { name: "수도권CS센터", region: "서울", address: "서울특별시 강서구 마곡동 771, 귀뚜라미냉난방기술연구소 7층", tag: "CS센터" },
+        { name: "강원CS센터", region: "강원", address: "강원도 원주시 봉화서부로 14-3(단계동 1177-1), 201호", tag: "CS센터" },
+        { name: "중부CS센터", region: "대전", address: "대전 동구 한밭대로 1215, 2층", tag: "CS센터" },
+        { name: "전북CS센터", region: "전북", address: "전주시 덕진구 만성북로63. 베스트에버빌딩 201호", tag: "CS센터" },
+        { name: "전남CS센터", region: "광주", address: "광주광역시 광산구 하남산단6번로 57 지식산업센터 KBI 하남 A동 1016호", tag: "CS센터" },
+        { name: "대구CS센터", region: "대구", address: "대구광역시 동구 동대구로 501 5층", tag: "CS센터" },
+        { name: "부산CS센터", region: "부산", address: "부산광역시 중구 중앙대로 135 1층", tag: "CS센터" }
     ];
+    const CENTERS = CS.concat((window.KITURAMI_SERVICE_CENTERS || []).map(([name, region, address, phone]) => ({ name, region, address, phone })));
     const PHONE = "1588-9000";
     const form = document.getElementById("locator-form");
     const region = document.getElementById("region");
@@ -28,8 +29,10 @@
         const addr = document.createElement("p");
         addr.textContent = c.address;
         const tel = document.createElement("a");
-        tel.href = "tel:" + PHONE.replace("-", "");
-        tel.textContent = "고객센터 " + PHONE;
+        const number = c.phone || PHONE;
+        tel.href = "tel:" + number.replace(/[^0-9]/g, "");
+        tel.textContent = (c.phone ? "" : "고객센터 ") + number;
+        if (c.tag) { const tag = document.createElement("span"); tag.className = "locator-tag"; tag.textContent = c.tag; li.appendChild(tag); }
         li.append(h, addr, tel);
         return li;
     };
@@ -41,8 +44,8 @@
         const r = region.value;
         const q = norm(keyword.value);
         const found = CENTERS.filter((c) => {
-            const byRegion = !r || c.regions.includes(r) || c.name.includes(r);
-            const byWord = !q || norm(c.name + c.address).includes(q);
+            const byRegion = !r || c.region === r || (r === "전남" && c.name === "전남CS센터");
+            const byWord = !q || norm(c.name + c.region + c.address).includes(q);
             return byRegion && byWord;
         });
         hint.hidden = true;
