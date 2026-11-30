@@ -1,0 +1,19 @@
+/* 버튼 통일: 메인의 VIEW MORE(.product-more) 버튼 모양 — 흰 배경 + 파란 테두리/글자, 알약형, 호버 시 파랗게 채움.
+   크기(패딩·폭·글자 크기)는 각 버튼 원래 값을 유지합니다. */
+html body :is(.product-more,.trouble-btn,.trouble-btn--primary,.cc-btn,.cc-btn--primary,.cc-primary-button,.location-button,.recruit-contact-button,.mall-button,.detail-buy-button,.brand-cta-button,.ct-submit,.checkout-submit,.as-submit,.locator-search button,.ct-chat-form button,.branch-map-btn){
+  border:1px solid var(--color-action-primary,#0b6bcb)!important;
+  border-radius:999px!important;
+  background:#fff!important;
+  color:var(--color-action-primary,#0b6bcb)!important;
+  font-weight:600!important;
+  text-decoration:none!important;
+  box-shadow:none!important;
+  transition:background-color .2s ease,color .2s ease!important;
+}
+html body :is(.product-more,.trouble-btn,.trouble-btn--primary,.cc-btn,.cc-btn--primary,.cc-primary-button,.location-button,.recruit-contact-button,.mall-button,.detail-buy-button,.brand-cta-button,.ct-submit,.checkout-submit,.as-submit,.locator-search button,.ct-chat-form button,.branch-map-btn):is(:hover,:focus-visible){
+  background:var(--color-action-primary,#0b6bcb)!important;
+  color:#fff!important;
+}
+html body :is(.trouble-btn,.cc-btn,.cc-primary-button,.location-button,.recruit-contact-button,.mall-button,.detail-buy-button,.brand-cta-button,.ct-submit,.checkout-submit,.as-submit,.locator-search button,.ct-chat-form button) :is(svg,span,b){color:inherit!important}
+html body :is(.trouble-btn,.cc-btn,.cc-primary-button,.location-button,.recruit-contact-button,.mall-button,.detail-buy-button,.brand-cta-button,.ct-submit,.checkout-submit,.as-submit) svg{stroke:currentColor}
+html body :is(.checkout-submit,.as-submit,.ct-submit,.locator-search button):disabled{opacity:.5}
