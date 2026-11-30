@@ -77,7 +77,7 @@
         });
         const heading = document.querySelector(".boiler-products .detail-section-heading");
         if (heading) {
-            heading.querySelector(".detail-eyebrow").textContent = lineup.eyebrow;
+            // 영문 소제목(eyebrow)은 사용하지 않습니다.
             heading.querySelector("h3").textContent = lineup.title;
         }
         productCards = document.querySelectorAll(".boiler-product-card");

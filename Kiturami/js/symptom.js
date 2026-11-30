@@ -90,7 +90,7 @@
 
     document.title = data.name + " | 증상별 자가진단 | 귀뚜라미";
     $("sym-crumb").textContent = data.name;
-    $("sym-eyebrow").textContent = "SELF CHECK / " + String(keys.indexOf(type) + 1).padStart(2, "0");
+    // 영문 소제목(eyebrow)은 사용하지 않습니다.
     $("sym-title").textContent = data.name;
     $("sym-lead").textContent = data.lead;
     $("sym-after-text").textContent = data.after;
