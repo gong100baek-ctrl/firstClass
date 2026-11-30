@@ -17,6 +17,7 @@
     const empty = document.getElementById("sc-empty");
     const title = document.getElementById("sc-title");
     const count = document.getElementById("sc-count");
+    const hint = document.getElementById("sc-hint");
     const norm = (v) => v.replace(/\s+/g, "").toLowerCase();
 
     const card = (c) => {
@@ -44,23 +45,21 @@
             const byWord = !q || norm(c.name + c.address).includes(q);
             return byRegion && byWord;
         });
-        const filtered = Boolean(r || q);
-        title.textContent = filtered ? "검색 결과" : "전국 CS센터";
+        hint.hidden = true;
+        title.textContent = "검색 결과";
         count.textContent = found.length + "곳";
         empty.hidden = found.length > 0;
-        if (found.length) show(found);
-        else show(CENTERS);
+        show(found);
         if (!found.length) {
             const label = [r, keyword.value.trim()].filter(Boolean).join(" ");
             document.getElementById("sc-empty-text").innerHTML = "";
             document.getElementById("sc-empty-text").append(
                 "‘" + label + "’에 등록된 CS센터가 없습니다.",
                 document.createElement("br"),
-                "아래 전국 CS센터 목록을 확인하거나 고객센터로 문의해 주세요."
+                "고객센터로 문의해 주세요."
             );
         }
     };
+    // 검색 버튼을 눌렀을 때만 결과를 보여줍니다.
     form.addEventListener("submit", (event) => { event.preventDefault(); search(); });
-    region.addEventListener("change", search);
-    search();
 })();
