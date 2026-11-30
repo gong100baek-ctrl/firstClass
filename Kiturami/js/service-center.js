@@ -9,9 +9,11 @@
         { name: "대구CS센터", region: "대구", address: "대구광역시 동구 동대구로 501 5층", tag: "CS센터" },
         { name: "부산CS센터", region: "부산", address: "부산광역시 중구 중앙대로 135 1층", tag: "CS센터" }
     ];
-    const CENTERS = CS.concat((window.KITURAMI_SERVICE_CENTERS || []).map(([name, region, address, phone]) => ({ name, region, address, phone })));
+    // 현재 등록된 센터는 모두 난방 기준입니다. 냉방 센터 데이터가 생기면 type: "냉방"으로 추가하세요.
+    const CENTERS = CS.concat((window.KITURAMI_SERVICE_CENTERS || []).map(([name, region, address, phone]) => ({ name, region, address, phone }))).map((c) => Object.assign({ type: "난방" }, c));
     const PHONE = "1588-9000";
     const form = document.getElementById("locator-form");
+    const type = document.getElementById("type");
     const region = document.getElementById("region");
     const district = document.getElementById("district");
     const list = document.getElementById("sc-list");
@@ -44,8 +46,9 @@
         const r = region.value;
         const found = CENTERS.filter((c) => {
             const byDistrict = !district.value || districtOf(c.address) === district.value;
+            const byType = c.type === type.value;
             const byRegion = !r || inRegion(c, r);
-            return byRegion && byDistrict;
+            return byType && byRegion && byDistrict;
         });
         hint.hidden = true;
         title.textContent = "검색 결과";
@@ -53,10 +56,10 @@
         empty.hidden = found.length > 0;
         show(found);
         if (!found.length) {
-            const label = [r, district.value].filter(Boolean).join(" ");
+            const label = [type.value, r, district.value].filter(Boolean).join(" ");
             document.getElementById("sc-empty-text").innerHTML = "";
             document.getElementById("sc-empty-text").append(
-                "‘" + label + "’에 등록된 CS센터가 없습니다.",
+                "‘" + label + "’에 등록된 센터가 없습니다.",
                 document.createElement("br"),
                 "고객센터로 문의해 주세요."
             );
@@ -82,7 +85,7 @@
         district.appendChild(first);
         district.disabled = !r;
         if (!r) return;
-        const names = new Set(CENTERS.filter((c) => inRegion(c, r)).map((c) => districtOf(c.address)));
+        const names = new Set(CENTERS.filter((c) => c.type === type.value && inRegion(c, r)).map((c) => districtOf(c.address)));
         Array.from(names).filter(Boolean).sort((a, b) => a.localeCompare(b, "ko")).forEach((name) => {
             const opt = document.createElement("option");
             opt.value = name;
@@ -91,6 +94,7 @@
         });
     };
     region.addEventListener("change", fillDistricts);
+    type.addEventListener("change", fillDistricts);
 
     // 검색 버튼을 눌렀을 때만 결과를 보여줍니다.
     form.addEventListener("submit", (event) => { event.preventDefault(); search(); });
