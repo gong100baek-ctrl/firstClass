@@ -2,3 +2,4 @@
 .locator-hint{margin:26px 0 0;padding:34px 20px;border:1px dashed #cfd8e0;border-radius:14px;color:#6b7684;font-size:15px;text-align:center}.locator-hint[hidden]{display:none}
 .locator-card{position:relative}.locator-tag{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:999px;background:#e8f2fa;color:#0070c0;font-size:11px;font-weight:800}
 @media(min-width:901px){.locator-search--three{grid-template-columns:repeat(3,minmax(0,1fr))}.locator-search--three button{grid-column:1/-1}}
+@media(min-width:901px){.locator-search--two{grid-template-columns:repeat(2,minmax(0,1fr))}.locator-search--two button{grid-column:1/-1}}

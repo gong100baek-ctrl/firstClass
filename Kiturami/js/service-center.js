@@ -13,7 +13,6 @@
     const PHONE = "1588-9000";
     const form = document.getElementById("locator-form");
     const region = document.getElementById("region");
-    const keyword = document.getElementById("keyword");
     const district = document.getElementById("district");
     const list = document.getElementById("sc-list");
     const empty = document.getElementById("sc-empty");
@@ -43,12 +42,10 @@
     };
     const search = () => {
         const r = region.value;
-        const q = norm(keyword.value);
         const found = CENTERS.filter((c) => {
             const byDistrict = !district.value || districtOf(c.address) === district.value;
             const byRegion = !r || inRegion(c, r);
-            const byWord = !q || norm(c.name + c.region + c.address).includes(q);
-            return byRegion && byDistrict && byWord;
+            return byRegion && byDistrict;
         });
         hint.hidden = true;
         title.textContent = "검색 결과";
@@ -56,7 +53,7 @@
         empty.hidden = found.length > 0;
         show(found);
         if (!found.length) {
-            const label = [r, district.value, keyword.value.trim()].filter(Boolean).join(" ");
+            const label = [r, district.value].filter(Boolean).join(" ");
             document.getElementById("sc-empty-text").innerHTML = "";
             document.getElementById("sc-empty-text").append(
                 "‘" + label + "’에 등록된 CS센터가 없습니다.",
