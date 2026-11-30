@@ -1502,7 +1502,7 @@
 .recruit-process { margin-top: 58px !important; }
 .recruit-process img {
     display: block;
-    width: 100%;
+    width: 60%;
     height: auto;
     margin-top: 48px;
     object-fit: contain;
@@ -1526,7 +1526,7 @@
 @media (max-width: 800px) {
     .recruit-layout { grid-template-columns: 1fr; gap: 52px; }
     .recruit-process { margin-top: 46px !important; }
-    .recruit-process img { margin-top: 30px; }
+    .recruit-process img { width: 100%; margin-top: 30px; }
 }
 @media (max-width: 600px) {
     .recruit-section { padding-top: 56px; padding-bottom: 72px; }
