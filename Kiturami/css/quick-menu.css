@@ -1,0 +1,14 @@
+/* 퀵메뉴: 화면 오른쪽에 고정 */
+.quick-menu{position:fixed;right:20px;bottom:96px;z-index:900;display:flex;flex-direction:column;align-items:stretch;gap:8px;width:84px;font-family:inherit}
+.quick-menu__cta{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 8px;border-radius:16px;background:var(--color-action-primary,#e8590c);color:#fff;text-align:center;text-decoration:none;font-size:13px;font-weight:700;line-height:1.3;word-break:keep-all;box-shadow:0 6px 18px rgba(0,0,0,.22);transition:transform .15s ease,box-shadow .15s ease}
+.quick-menu__cta:hover,.quick-menu__cta:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.28)}
+.quick-menu__cta svg{width:26px;height:26px}
+.quick-menu__top{display:flex;align-items:center;justify-content:center;height:40px;border:1px solid rgba(0,0,0,.12);border-radius:12px;background:#fff;color:#333;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.quick-menu__top:hover{background:#f4f4f4}
+@media (max-width:900px){
+ .quick-menu{right:12px;bottom:72px;width:68px}
+ .quick-menu__cta{padding:10px 6px;font-size:11px;border-radius:14px}
+ .quick-menu__cta svg{width:22px;height:22px}
+ .quick-menu__top{height:34px}
+}
+@media print{.quick-menu{display:none}}
