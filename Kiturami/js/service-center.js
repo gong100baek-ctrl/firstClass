@@ -14,6 +14,7 @@
     const form = document.getElementById("locator-form");
     const region = document.getElementById("region");
     const keyword = document.getElementById("keyword");
+    const branch = document.getElementById("branch");
     const list = document.getElementById("sc-list");
     const empty = document.getElementById("sc-empty");
     const title = document.getElementById("sc-title");
@@ -44,9 +45,10 @@
         const r = region.value;
         const q = norm(keyword.value);
         const found = CENTERS.filter((c) => {
+            const byBranch = !branch.value || c.name === branch.value;
             const byRegion = !r || c.region === r || (r === "전남" && c.name === "전남CS센터");
             const byWord = !q || norm(c.name + c.region + c.address).includes(q);
-            return byRegion && byWord;
+            return byRegion && byBranch && byWord;
         });
         hint.hidden = true;
         title.textContent = "검색 결과";
@@ -54,7 +56,7 @@
         empty.hidden = found.length > 0;
         show(found);
         if (!found.length) {
-            const label = [r, keyword.value.trim()].filter(Boolean).join(" ");
+            const label = [r, branch.value, keyword.value.trim()].filter(Boolean).join(" ");
             document.getElementById("sc-empty-text").innerHTML = "";
             document.getElementById("sc-empty-text").append(
                 "‘" + label + "’에 등록된 CS센터가 없습니다.",
@@ -63,6 +65,27 @@
             );
         }
     };
+    // 시/도를 고르면 그 지역의 지점명이 선택 목록에 나타납니다.
+    const fillBranches = () => {
+        const r = region.value;
+        branch.textContent = "";
+        const first = document.createElement("option");
+        first.value = "";
+        first.textContent = r ? r + " 전체 지점" : "시/도를 먼저 선택";
+        branch.appendChild(first);
+        branch.disabled = !r;
+        if (!r) return;
+        CENTERS.filter((c) => c.region === r || (r === "전남" && c.name === "전남CS센터"))
+            .sort((a, b) => a.name.localeCompare(b.name, "ko"))
+            .forEach((c) => {
+                const opt = document.createElement("option");
+                opt.value = c.name;
+                opt.textContent = c.name;
+                branch.appendChild(opt);
+            });
+    };
+    region.addEventListener("change", fillBranches);
+
     // 검색 버튼을 눌렀을 때만 결과를 보여줍니다.
     form.addEventListener("submit", (event) => { event.preventDefault(); search(); });
 })();
