@@ -12,7 +12,6 @@
     $("news-meta").textContent = "NEWS · " + item.label + " · " + date;
     $("news-title").textContent = item.title;
     $("news-lead").textContent = item.title;
-    $("news-image").alt = item.title;
     const summary = $("news-summary");
     if (item.summary && item.summary.length) {
         item.summary.forEach((text) => { const li = document.createElement("li"); li.textContent = text; summary.appendChild(li); });
