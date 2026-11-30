@@ -1,8 +1,9 @@
 // 영업대리점 찾기: 구분(난방/냉방)·시/도·시/군/구로 검색 (js/service-centers-data.js)
 (() => {
-    // 영업대리점 목록(난방). 냉방 대리점 데이터가 생기면 type: "냉방"으로 추가하세요.
-    const CENTERS = (window.KITURAMI_SERVICE_CENTERS || []).map(([name, region, address, phone]) => ({ name, region, address, phone, type: "난방" }))
-        .filter((c) => c.name !== "난방테스트대리점");
+    // 영업대리점 목록: 난방(KITURAMI_SERVICE_CENTERS) + 냉방(KITURAMI_SERVICE_CENTERS_AC). 서비스센터 목록과 같은 데이터를 씁니다.
+    const toAgency = (type) => ([name, region, address, phone]) => ({ name, region, address, phone, type, tag: /CS$/.test(name) ? "CS센터" : "" });
+    const CENTERS = (window.KITURAMI_SERVICE_CENTERS || []).map(toAgency("난방"))
+        .concat((window.KITURAMI_SERVICE_CENTERS_AC || []).map(toAgency("냉방")));
     const PHONE = "1588-9000";
     const form = document.getElementById("locator-form");
     const type = document.getElementById("type");
