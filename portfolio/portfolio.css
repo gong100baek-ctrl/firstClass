@@ -8,7 +8,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',s
 .hero h1{font-size:clamp(76px,13vw,158px);line-height:1.1;letter-spacing:-.05em;color:var(--green);margin:0;font-weight:700}
 .hero h2{font-size:clamp(28px,4.4vw,56px);line-height:1.25;letter-spacing:-.02em;margin:55px 0 0;font-weight:700}
 .hero-caption{position:absolute;bottom:clamp(32px,5vh,54px);font-size:14px;color:var(--sub);letter-spacing:.04em}
-.about{background:var(--chip);padding:66px clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(250px,345px) 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.about{background:var(--chip);min-height:100vh;min-height:100svh;padding:66px clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(250px,345px) 1fr;gap:clamp(40px,6vw,90px);align-items:center}
 .profile-wrap{position:relative;max-width:345px;width:100%;margin:auto}
 .profile-wrap:before{content:"";position:absolute;inset:24px 30px 0 0;background:var(--green);border-radius:30px}
 .profile-image{position:relative;margin-left:30px;width:calc(100% - 30px);aspect-ratio:315/405;border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#d9ded5,#b4c4b7);display:grid;place-items:center}
