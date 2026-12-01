@@ -25,6 +25,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',s
 .profile-list dd{font-size:calc(15*var(--u));margin:0;overflow-wrap:anywhere}.mbti-tags{color:var(--green);font-size:calc(13*var(--u));margin-left:calc(8*var(--u));letter-spacing:.02em}
 a{color:inherit;text-decoration:none}
 a:hover{text-decoration:underline}
+.ai-skills{margin-top:calc(32*var(--u))}
 .details{display:flex;flex-direction:column;gap:calc(32*var(--u))}
 .skills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:calc(10*var(--u))}
 .skills li{border:1px solid var(--green);border-radius:999px;color:var(--green);padding:calc(9*var(--u)) calc(14*var(--u));font-size:calc(14*var(--u))}
