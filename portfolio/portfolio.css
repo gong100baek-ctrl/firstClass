@@ -35,10 +35,12 @@ a:hover{text-decoration:underline}
 .project-swiper .swiper-pagination{bottom:14px}
 .project-swiper .swiper-pagination-bullet{width:10px;height:10px;background:#fff;opacity:.6}
 .project-swiper .swiper-pagination-bullet-active{opacity:1}
-.project-link-wrap{padding:28px clamp(24px,5vw,72px) 40px}
-.project-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green);border-radius:999px;color:var(--green);padding:11px 20px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.project-info{background:#121212;color:#f3f1ea;text-align:center;padding:clamp(56px,8vw,110px) clamp(24px,5vw,72px)}
+.project-title{margin:0 0 clamp(18px,2vw,28px);font-size:clamp(28px,4vw,56px);line-height:1.25;letter-spacing:-.02em;font-weight:700;word-break:keep-all}
+.project-desc{max-width:1040px;margin:0 auto clamp(32px,4vw,56px);font-size:clamp(14px,1.3vw,18px);line-height:1.8;word-break:keep-all}
+.project-link{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:#fff;color:#1c1c1e;padding:clamp(13px,1.3vw,18px) clamp(26px,2.6vw,38px);font-size:clamp(15px,1.4vw,19px);font-weight:700;transition:background .2s,color .2s}
 .project-link:hover{background:var(--green);color:#fff;text-decoration:none}
-.project-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+.project-link:focus-visible{outline:3px solid #fff;outline-offset:4px}
 footer{padding:24px clamp(24px,5vw,72px);display:flex;justify-content:space-between;gap:20px;color:var(--sub);font-size:12px;letter-spacing:.05em}
 footer p{margin:0}
 @media(max-width:900px){.about{grid-template-columns:1fr}.profile-wrap{width:min(100%,345px)}.about-content{grid-template-columns:1fr 1fr}}
