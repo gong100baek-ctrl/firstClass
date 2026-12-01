@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="웹 콘텐츠 디자이너 최고은 포트폴리오">
 <title>Portfolio | 최고은</title>
+<link rel="stylesheet" href="../npm/swiper/swiper-bundle.min.css">
 <link rel="stylesheet" href="portfolio.css">
 </head>
 <body>
@@ -52,12 +53,31 @@
   </div>
 </section>
 <section class="project">
-  <div class="project-banner"><img src="kiturami-header.jpg" alt="귀뚜라미 리뉴얼 사이트 헤더"></div>
+  <div class="project-banner">
+    <div class="swiper project-swiper" aria-label="귀뚜라미 리뉴얼 사이트 헤더 배너">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <picture>
+            <source media="(max-width:600px)" srcset="../Kiturami/img/m_visual01.png">
+            <img src="../Kiturami/img/visual01.png" alt="방방난방시스템">
+          </picture>
+        </div>
+        <div class="swiper-slide">
+          <picture>
+            <source media="(max-width:600px)" srcset="../Kiturami/img/m_visual02.png">
+            <img src="../Kiturami/img/visual02.png" alt="귀뚜라미 가정용 보일러 렌탈서비스 따숨케어 출시">
+          </picture>
+        </div>
+      </div>
+      <div class="swiper-pagination"></div>
+    </div>
+  </div>
   <div class="project-link-wrap">
     <a class="project-link" href="https://gong100baek-ctrl.github.io/firstClass/Kiturami/index.html" target="_blank" rel="noopener">귀뚜라미 리뉴얼 사이트 바로가기 <span aria-hidden="true">→</span></a>
   </div>
 </section>
 <footer><p>© 2026 CHOI GO EUN · PORTFOLIO</p><a href="#about">BACK TO ABOUT ↑</a></footer>
+<script src="../npm/swiper/swiper-bundle.min.js"></script>
 <script src="portfolio.js"></script>
 </body>
 </html>
