@@ -29,10 +29,12 @@ a:hover{text-decoration:underline}
 .skills{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .skills li{border:1px solid var(--green);border-radius:999px;color:var(--green);padding:9px 14px;font-size:14px}
 .plain-list{list-style:none;margin:0;padding:0;line-height:1.8;font-size:15px}
-.project-banner{display:block;position:relative;height:clamp(180px,29.6vw,340px);background:var(--green);transition:background .25s}
+.project-banner{position:relative;height:clamp(180px,29.6vw,340px);background:var(--green)}
 .project-banner:before{content:"";position:absolute;left:6.55%;right:6.55%;bottom:24px;height:1px;background:#b9d3c3}
-.project-banner:hover{background:#2f6b52;text-decoration:none}
-.project-banner:focus-visible{outline:3px solid #b9d3c3;outline-offset:-6px}
+.project-link-wrap{padding:28px clamp(24px,5vw,72px) 40px}
+.project-link{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--green);border-radius:999px;color:var(--green);padding:11px 20px;font-size:15px;font-weight:500;transition:background .2s,color .2s}
+.project-link:hover{background:var(--green);color:#fff;text-decoration:none}
+.project-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}
 footer{padding:24px clamp(24px,5vw,72px);display:flex;justify-content:space-between;gap:20px;color:var(--sub);font-size:12px;letter-spacing:.05em}
 footer p{margin:0}
 @media(max-width:900px){.about{grid-template-columns:1fr}.profile-wrap{width:min(100%,345px)}.about-content{grid-template-columns:1fr 1fr}}
