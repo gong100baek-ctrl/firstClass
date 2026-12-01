@@ -3,11 +3,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif}
-.hero{min-height:660px;padding:48px clamp(24px,7vw,96px) 60px;position:relative}
-.eyebrow{font-size:16px;color:var(--green);font-weight:500;margin:0 0 30px}
-.hero h1{font-size:clamp(76px,13vw,158px);line-height:1.1;letter-spacing:-.05em;color:var(--green);margin:0;font-weight:700}
-.hero h2{font-size:clamp(28px,4.4vw,56px);line-height:1.25;letter-spacing:-.02em;margin:55px 0 0;font-weight:700}
-.hero-caption{position:absolute;bottom:54px;font-size:14px;color:var(--sub);letter-spacing:.04em}
+.hero{min-height:100vh;min-height:100svh;padding:48px clamp(24px,7vw,96px) 120px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:clamp(14px,1.4vw,20px);color:var(--green);font-weight:500;margin:0 0 clamp(24px,3vw,44px)}
+.hero h1{font-size:clamp(64px,18vw,260px);line-height:1.1;letter-spacing:-.05em;color:var(--green);margin:0;font-weight:700}
+.hero h2{font-size:clamp(24px,5.6vw,84px);line-height:1.25;letter-spacing:-.02em;margin:clamp(32px,4.5vw,72px) 0 0;font-weight:700}
+.hero-caption{position:absolute;bottom:clamp(32px,5vh,54px);font-size:clamp(11px,1.1vw,16px);color:var(--sub);letter-spacing:.04em}
 .about{background:var(--chip);padding:66px clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(250px,345px) 1fr;gap:clamp(40px,6vw,90px);align-items:center}
 .profile-wrap{position:relative;max-width:345px;width:100%;margin:auto}
 .profile-wrap:before{content:"";position:absolute;inset:24px 30px 0 0;background:var(--green);border-radius:30px}
@@ -42,4 +42,4 @@ a:hover{text-decoration:underline}
 footer{padding:24px clamp(24px,5vw,72px);display:flex;justify-content:space-between;gap:20px;color:var(--sub);font-size:12px;letter-spacing:.05em}
 footer p{margin:0}
 @media(max-width:900px){.about{grid-template-columns:1fr}.profile-wrap{width:min(100%,345px)}.about-content{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.hero{min-height:580px;padding-top:32px}.hero h2{margin-top:42px}.hero-caption{bottom:35px;font-size:11px}.about-content{grid-template-columns:1fr;gap:36px}.about{padding-top:45px;padding-bottom:45px}.profile-list dd,.plain-list{font-size:14px}footer{flex-direction:column}}
+@media(max-width:600px){.hero{padding-top:32px;padding-bottom:100px}.hero-caption{bottom:35px;font-size:11px}.about-content{grid-template-columns:1fr;gap:36px}.about{padding-top:45px;padding-bottom:45px}.profile-list dd,.plain-list{font-size:14px}footer{flex-direction:column}}
