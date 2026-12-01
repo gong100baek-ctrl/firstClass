@@ -3,11 +3,11 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif}
-.hero{font-size:clamp(64px,19vw,300px);min-height:100vh;min-height:100svh;padding:48px clamp(24px,7vw,96px) 120px;position:relative;display:flex;flex-direction:column;justify-content:center}
-.eyebrow{font-size:max(13px,.1013em);color:var(--green);font-weight:500;margin:0 0 .19em}
-.hero h1{font-size:1em;line-height:1.1;letter-spacing:-.05em;color:var(--green);margin:0;font-weight:700}
-.hero h2{font-size:max(22px,.3538em);line-height:1.25;letter-spacing:-.02em;margin:.348em 0 0;font-weight:700}
-.hero-caption{position:absolute;bottom:clamp(32px,5vh,64px);font-size:max(11px,.0886em);color:var(--sub);letter-spacing:.04em}
+.hero{min-height:100vh;min-height:100svh;padding:48px clamp(24px,7vw,96px) 120px;position:relative;display:flex;flex-direction:column;justify-content:center}
+.eyebrow{font-size:16px;color:var(--green);font-weight:500;margin:0 0 30px}
+.hero h1{font-size:clamp(76px,13vw,158px);line-height:1.1;letter-spacing:-.05em;color:var(--green);margin:0;font-weight:700}
+.hero h2{font-size:clamp(28px,4.4vw,56px);line-height:1.25;letter-spacing:-.02em;margin:55px 0 0;font-weight:700}
+.hero-caption{position:absolute;bottom:clamp(32px,5vh,54px);font-size:14px;color:var(--sub);letter-spacing:.04em}
 .about{background:var(--chip);padding:66px clamp(24px,5vw,72px);display:grid;grid-template-columns:minmax(250px,345px) 1fr;gap:clamp(40px,6vw,90px);align-items:center}
 .profile-wrap{position:relative;max-width:345px;width:100%;margin:auto}
 .profile-wrap:before{content:"";position:absolute;inset:24px 30px 0 0;background:var(--green);border-radius:30px}
